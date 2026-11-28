@@ -21,10 +21,10 @@ class AppCarreraAlgoritmos:
     def __init__(self, root):
         self.root = root
         self.root.title("Carrera entre Algoritmos - Ejecucion Paralela")
-        self.root.geometry("1040x720")
-        self.root.minsize(920, 620)
+        self.root.geometry("1180x800")
+        self.root.minsize(1060, 720)
 
-        # Configura el tema visual morado oscuro
+        # Configura el tema visual morado oscuro y fuentes grandes
         self.configurar_estilos()
 
         # Variables de datos y cola de comunicacion segura para hilos
@@ -66,15 +66,18 @@ class AppCarreraAlgoritmos:
 
         self.root.configure(bg=self.COLOR_FONDO)
 
-        # Estilos generales para frames y etiquetas
+        # Fuente base para listas desplegables
+        self.root.option_add("*TCombobox*Listbox.font", ("Segoe UI", 12))
+
+        # Estilos generales para frames y etiquetas con mayor tamano de letra
         style.configure("TFrame", background=self.COLOR_PANEL)
         style.configure("TLabelframe", background=self.COLOR_PANEL, bordercolor=self.COLOR_BORDE, darkcolor=self.COLOR_BORDE, lightcolor=self.COLOR_BORDE)
-        style.configure("TLabelframe.Label", background=self.COLOR_PANEL, foreground=self.COLOR_LILA, font=("Arial", 10, "bold"))
-        style.configure("TLabel", background=self.COLOR_PANEL, foreground=self.COLOR_TEXTO, font=("Arial", 9))
+        style.configure("TLabelframe.Label", background=self.COLOR_PANEL, foreground=self.COLOR_LILA, font=("Segoe UI", 13, "bold"))
+        style.configure("TLabel", background=self.COLOR_PANEL, foreground=self.COLOR_TEXTO, font=("Segoe UI", 12))
 
         # Estilo para campos de entrada y selector
-        style.configure("TEntry", fieldbackground=self.COLOR_INPUT, foreground="#ffffff", insertcolor="#ffffff", bordercolor=self.COLOR_BORDE)
-        style.configure("TCombobox", fieldbackground=self.COLOR_INPUT, background=self.COLOR_SECUNDARIO, foreground="#ffffff", arrowcolor=self.COLOR_LILA, bordercolor=self.COLOR_BORDE)
+        style.configure("TEntry", fieldbackground=self.COLOR_INPUT, foreground="#ffffff", insertcolor="#ffffff", bordercolor=self.COLOR_BORDE, font=("Segoe UI", 12))
+        style.configure("TCombobox", fieldbackground=self.COLOR_INPUT, background=self.COLOR_SECUNDARIO, foreground="#ffffff", arrowcolor=self.COLOR_LILA, bordercolor=self.COLOR_BORDE, font=("Segoe UI", 12))
         style.map("TCombobox",
             fieldbackground=[("readonly", self.COLOR_INPUT), ("!disabled", self.COLOR_INPUT)],
             foreground=[("readonly", "#ffffff"), ("!disabled", "#ffffff")],
@@ -83,29 +86,29 @@ class AppCarreraAlgoritmos:
         )
 
         # Boton principal
-        style.configure("BotonIniciar.TButton", font=("Arial", 10, "bold"), background=self.COLOR_PRIMARIO, foreground="#ffffff", borderwidth=0, focuscolor="none")
+        style.configure("BotonIniciar.TButton", font=("Segoe UI", 12, "bold"), background=self.COLOR_PRIMARIO, foreground="#ffffff", borderwidth=0, focuscolor="none", padding=(14, 6))
         style.map("BotonIniciar.TButton",
             background=[("active", self.COLOR_PRIMARIO_HOVER), ("disabled", "#2a1442")],
             foreground=[("disabled", "#6d5885")]
         )
 
         # Boton secundario
-        style.configure("BotonSecundario.TButton", font=("Arial", 9), background=self.COLOR_SECUNDARIO, foreground=self.COLOR_MUTED, borderwidth=0, focuscolor="none")
+        style.configure("BotonSecundario.TButton", font=("Segoe UI", 11, "bold"), background=self.COLOR_SECUNDARIO, foreground=self.COLOR_MUTED, borderwidth=0, focuscolor="none", padding=(10, 5))
         style.map("BotonSecundario.TButton",
             background=[("active", self.COLOR_SECUNDARIO_HOVER), ("disabled", "#1d0c2e")],
             foreground=[("disabled", "#6d5885")]
         )
 
-        # Estilos de la tabla de resultados
-        style.configure("Treeview.Heading", font=("Arial", 9, "bold"), background=self.COLOR_TABLA_HEAD, foreground=self.COLOR_LILA, relief="flat")
+        # Estilos de la tabla de resultados con letras mas grandes y filas mas comodas
+        style.configure("Treeview.Heading", font=("Segoe UI", 12, "bold"), background=self.COLOR_TABLA_HEAD, foreground=self.COLOR_LILA, relief="flat", padding=(6, 6))
         style.map("Treeview.Heading", background=[("active", "#38175c")])
 
-        style.configure("Treeview", font=("Arial", 9), rowheight=26, background=self.COLOR_TABLA_FILA1, fieldbackground=self.COLOR_TABLA_FILA1, foreground=self.COLOR_TEXTO, borderwidth=0)
+        style.configure("Treeview", font=("Segoe UI", 11), rowheight=32, background=self.COLOR_TABLA_FILA1, fieldbackground=self.COLOR_TABLA_FILA1, foreground=self.COLOR_TEXTO, borderwidth=0)
         style.map("Treeview", background=[("selected", self.COLOR_TABLA_SEL)], foreground=[("selected", "#ffffff")])
 
         # Scrollbar y barra de estado
         style.configure("Vertical.TScrollbar", background=self.COLOR_TABLA_HEAD, troughcolor=self.COLOR_FONDO, bordercolor=self.COLOR_BORDE, arrowcolor=self.COLOR_LILA)
-        style.configure("BarraEstado.TLabel", background=self.COLOR_ESTADO, foreground=self.COLOR_MUTED, font=("Arial", 9), padding=(10, 4))
+        style.configure("BarraEstado.TLabel", background=self.COLOR_ESTADO, foreground=self.COLOR_MUTED, font=("Segoe UI", 11), padding=(12, 6))
 
     # Panel para configurar el tamano del arreglo y el numero buscado
     def crear_panel_superior(self):
@@ -145,16 +148,16 @@ class AppCarreraAlgoritmos:
         self.tabla = ttk.Treeview(frame_tabla, columns=columnas, show="headings", selectmode="browse")
 
         encabezados = [
-            ("algoritmo", "Algoritmo", 130),
-            ("tipo", "Tipo", 100),
-            ("inicio", "Hora Inicio", 105),
-            ("fin", "Hora Fin", 105),
-            ("tiempo_ms", "Tiempo (ms)", 100),
-            ("tiempo_ns", "Tiempo (ns)", 125),
-            ("mem_antes", "Mem. Antes", 95),
-            ("mem_durante", "Mem. Durante", 105),
-            ("mem_fin", "Mem. Final", 95),
-            ("resultado", "Estado / Hallazgo", 140),
+            ("algoritmo", "Algoritmo", 150),
+            ("tipo", "Tipo", 120),
+            ("inicio", "Hora Inicio", 115),
+            ("fin", "Hora Fin", 115),
+            ("tiempo_ms", "Tiempo (ms)", 115),
+            ("tiempo_ns", "Tiempo (ns)", 135),
+            ("mem_antes", "Mem. Antes", 110),
+            ("mem_durante", "Mem. Durante", 120),
+            ("mem_fin", "Mem. Final", 110),
+            ("resultado", "Estado / Hallazgo", 160),
         ]
 
         for col, texto, ancho in encabezados:
@@ -180,36 +183,36 @@ class AppCarreraAlgoritmos:
         col1 = ttk.Frame(frame_stats)
         col1.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=8)
 
-        lbl_tit_ord = ttk.Label(col1, text="Ranking - Algoritmos de Ordenamiento:", font=("Arial", 10, "bold"), foreground=self.COLOR_LILA)
+        lbl_tit_ord = ttk.Label(col1, text="Ranking - Algoritmos de Ordenamiento:", font=("Segoe UI", 12, "bold"), foreground=self.COLOR_LILA)
         lbl_tit_ord.pack(anchor=tk.W)
 
-        self.lbl_ganador_ordenamiento = ttk.Label(col1, text="Ganador: Pendiente de ejecucion", font=("Arial", 10, "bold"), foreground=self.COLOR_MUTED)
+        self.lbl_ganador_ordenamiento = ttk.Label(col1, text="Ganador: Pendiente de ejecucion", font=("Segoe UI", 12, "bold"), foreground=self.COLOR_MUTED)
         self.lbl_ganador_ordenamiento.pack(anchor=tk.W, pady=(2, 4))
 
-        self.lbl_ranking_ordenamiento = ttk.Label(col1, text="1° Lugar: ---\n2° Lugar: ---\n3° Lugar: ---", justify=tk.LEFT)
+        self.lbl_ranking_ordenamiento = ttk.Label(col1, text="1° Lugar: ---\n2° Lugar: ---\n3° Lugar: ---", font=("Segoe UI", 11), justify=tk.LEFT)
         self.lbl_ranking_ordenamiento.pack(anchor=tk.W)
 
         # Ranking de busqueda
         col2 = ttk.Frame(frame_stats)
         col2.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=8)
 
-        lbl_tit_busq = ttk.Label(col2, text="Ranking - Algoritmos de Busqueda:", font=("Arial", 10, "bold"), foreground=self.COLOR_LILA)
+        lbl_tit_busq = ttk.Label(col2, text="Ranking - Algoritmos de Busqueda:", font=("Segoe UI", 12, "bold"), foreground=self.COLOR_LILA)
         lbl_tit_busq.pack(anchor=tk.W)
 
-        self.lbl_ganador_busqueda = ttk.Label(col2, text="Mas rapido: Pendiente de ejecucion", font=("Arial", 10, "bold"), foreground=self.COLOR_MUTED)
+        self.lbl_ganador_busqueda = ttk.Label(col2, text="Mas rapido: Pendiente de ejecucion", font=("Segoe UI", 12, "bold"), foreground=self.COLOR_MUTED)
         self.lbl_ganador_busqueda.pack(anchor=tk.W, pady=(2, 4))
 
-        self.lbl_ranking_busqueda = ttk.Label(col2, text="1° Lugar: ---\n2° Lugar: ---", justify=tk.LEFT)
+        self.lbl_ranking_busqueda = ttk.Label(col2, text="1° Lugar: ---\n2° Lugar: ---", font=("Segoe UI", 11), justify=tk.LEFT)
         self.lbl_ranking_busqueda.pack(anchor=tk.W)
 
         # Consumo global de memoria
         col3 = ttk.Frame(frame_stats)
         col3.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=8)
 
-        lbl_tit_mem = ttk.Label(col3, text="Consumo Global de Memoria:", font=("Arial", 10, "bold"), foreground=self.COLOR_LILA)
+        lbl_tit_mem = ttk.Label(col3, text="Consumo Global de Memoria:", font=("Segoe UI", 12, "bold"), foreground=self.COLOR_LILA)
         lbl_tit_mem.pack(anchor=tk.W)
 
-        self.lbl_mem_global = ttk.Label(col3, text="- Antes: ---\n- Durante (Pico): ---\n- Al Finalizar: ---", justify=tk.LEFT)
+        self.lbl_mem_global = ttk.Label(col3, text="- Antes: ---\n- Durante (Pico): ---\n- Al Finalizar: ---", font=("Segoe UI", 11), justify=tk.LEFT)
         self.lbl_mem_global.pack(anchor=tk.W, pady=2)
 
     # Barra inferior de estado
