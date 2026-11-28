@@ -4,6 +4,9 @@ __pycache__/
 *$py.class
 *.pyc
 
+# Archivos PDF
+*.pdf
+
 # Entornos virtuales
 venv/
 env/
