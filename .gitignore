@@ -1,0 +1,14 @@
+# Entornos y cache de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Entornos virtuales
+venv/
+env/
+.env/
+
+# IDEs
+.vscode/
+.idea/
